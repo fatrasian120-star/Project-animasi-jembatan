@@ -29,7 +29,9 @@ jobs:
             echo "Tidak ada suara tambahan, memakai suara di dalam zip"
           fi
       - name: Pasang ffmpeg
-        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy
       - name: Sesuaikan durasi dan bagi tugas
         id: p
         run: |
@@ -41,6 +43,7 @@ jobs:
           path: |
             p/timeline.json
             p/audio/voice.wav
+            p/audio/sfx.wav
           if-no-files-found: warn
 
   render:
